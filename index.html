@@ -1,81 +1,251 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hothaifa Qaid | ASP.NET Developer</title>
 <style>
-body { font-family: Arial; margin:0; background:#fff; color:#222; }
-header { padding:80px 20px; text-align:center; background:#f4f4f4;}
-h1 { font-size:42px; margin-bottom:10px;}
-h2 { color:#444;}
-.section { padding:70px 12%; }
-.projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; }
-.card { border:1px solid #ddd; padding:20px; border-radius:8px;}
-footer { text-align:center; padding:25px; background:#f4f4f4; }
-button { padding:12px 25px; border:none; border-radius:6px; background:black; color:white; cursor:pointer; }
-button:hover { opacity:.8; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: #f9f9f9;
+    padding: 80px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  header h1 {
+    font-size: 3rem;
+    margin: 0;
+  }
+  header h2 {
+    font-weight: 400;
+    color: #555;
+    margin-top: 0.25em;
+  }
+  header p {
+    max-width: 600px;
+    margin: 20px auto 0;
+    font-size: 1.15rem;
+    color: #333;
+  }
+  button {
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: #0078d4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background: #005ea0;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+
+  section {
+    margin-bottom: 70px;
+  }
+
+  section h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #0078d4;
+    display: inline-block;
+    padding-bottom: 6px;
+  }
+
+  /* About Me */
+  #about p {
+    max-width: 700px;
+  }
+
+  /* Skills */
+  #skills ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  #skills li {
+    background: #e1f0ff;
+    color: #0078d4;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
+  }
+  #skills li:hover {
+    background: #c1ddff;
+  }
+
+  /* Projects */
+  #projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+  }
+  .project-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
+  }
+  .project-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .project-content {
+    padding: 20px;
+  }
+  .project-content h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #0078d4;
+  }
+  .project-content p {
+    margin: 0;
+    color: #444;
+  }
+
+  /* Contact */
+  #contact p {
+    font-size: 1.1rem;
+    margin: 8px 0;
+  }
+  #contact a {
+    color: #0078d4;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  #contact a:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer */
+  footer {
+    background: #f9f9f9;
+    padding: 20px 0;
+    text-align: center;
+    color: #555;
+    font-size: 0.9rem;
+  }
+
+  /* Scroll fade animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation-fill-mode: forwards;
+    animation-name: fadeInUp;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-out;
+  }
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 </style>
 </head>
-
 <body>
 
 <header>
-    <h1>Hothaifa Qaid</h1>
-    <h2>ASP.NET Developer</h2>
-    <p>I build scalable backend systems, APIs, and enterprise web applications using C#, ASP.NET Core, and SQL Server.</p>
-    <br>
-    <button onclick="location.href='#contact'">Contact Me</button>
+  <h1 class="fade-in" style="animation-delay: 0.2s;">Hothaifa Qaid</h1>
+  <h2 class="fade-in" style="animation-delay: 0.4s;">ASP.NET Developer</h2>
+  <p class="fade-in" style="animation-delay: 0.6s;">
+    I build scalable backend systems, APIs, and enterprise web applications using C#, ASP.NET Core, and SQL Server.
+  </p>
+  <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="fade-in" style="animation-delay: 0.8s;">Contact Me</button>
 </header>
 
-<div class="section">
+<main>
+  <section id="about" class="fade-in" style="animation-delay: 1s;">
     <h2>About Me</h2>
     <p>
-        I am an ASP.NET developer specializing in backend development, API design, authentication systems,
-        database optimization, and building modern enterprise web solutions.
-        Passionate about performance, clean architecture, and scalable systems.
+      I am an ASP.NET developer specializing in backend development, API design, authentication systems,
+      database optimization, and building modern enterprise web solutions.
+      Passionate about performance, clean architecture, and scalable systems.
     </p>
-</div>
+  </section>
 
-<div class="section">
+  <section id="skills" class="fade-in" style="animation-delay: 1.2s;">
     <h2>Skills</h2>
     <ul>
-        <li>C#, ASP.NET Core, MVC, Razor</li>
-        <li>SQL Server, Entity Framework</li>
-        <li>REST API, JWT Authentication</li>
-        <li>Microservices, Clean Architecture</li>
-        <li>JavaScript, HTML, CSS</li>
-        <li>Git & DevOps basics</li>
+      <li>C#</li>
+      <li>ASP.NET Core</li>
+      <li>MVC & Razor</li>
+      <li>SQL Server</li>
+      <li>Entity Framework</li>
+      <li>REST API</li>
+      <li>JWT Authentication</li>
+      <li>Microservices</li>
+      <li>JavaScript</li>
+      <li>Git</li>
     </ul>
-</div>
+  </section>
 
-<div class="section">
+  <section id="projects" class="fade-in" style="animation-delay: 1.4s;">
     <h2>Projects</h2>
-    <div class="projects">
-        <div class="card">
-            <h3>User Management API</h3>
-            <p>A full authentication system with JWT, roles, and permissions.</p>
-        </div>
-        <div class="card">
-            <h3>E-commerce Backend</h3>
-            <p>Product system, orders, payments, invoices, admin dashboard API.</p>
-        </div>
-        <div class="card">
-            <h3>Company ERP Modules</h3>
-            <p>HR, accounting, attendance, and warehouse management system.</p>
-        </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="User Management API" class="project-img" />
+      <div class="project-content">
+        <h3>User Management API</h3>
+        <p>A full authentication system with JWT, roles, and permissions.</p>
+      </div>
     </div>
-</div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="E-commerce Backend" class="project-img" />
+      <div class="project-content">
+        <h3>E-commerce Backend</h3>
+        <p>Product system, orders, payments, invoices, admin dashboard API.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=800&q=80" alt="Company ERP Modules" class="project-img" />
+      <div class="project-content">
+        <h3>Company ERP Modules</h3>
+        <p>HR, accounting, attendance, and warehouse management system.</p>
+      </div>
+    </div>
+  </section>
 
-<div id="contact" class="section">
+  <section id="contact" class="fade-in" style="animation-delay: 1.6s;">
     <h2>Contact</h2>
-    <p>Email: example@gmail.com</p>
-    <p>GitHub: github.com/hothaifa</p>
-    <p>LinkedIn: linkedin.com/in/hothaifa</p>
-</div>
+    <p>Email: <a href="mailto:example@gmail.com">example@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/Hothaifaq" target="_blank" rel="noopener">github.com/Hothaifaq</a></p>
+    <p>LinkedIn: <a href="https://linkedin.com/in/hothaifa" target="_blank" rel="noopener">linkedin.com/in/hothaifa</a></p>
+  </section>
+</main>
 
 <footer>
-    © 2025 Hothaifa Qaid — ASP.NET Developer
+  © 2025 Hothaifa Qaid — ASP.NET Developer
 </footer>
 
 </body>
